@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEMCLASCS | Premium Streetwear Catalog</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/panolens@0.11.0/build/panolens.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">GEM<span>CLASCS</span></div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Catalog</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+        <div class="admin-controls">
+            <button class="btn btn-outline" id="adminToggle">Admin Mode</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>GEMCLASCS DIGITAL CATALOG</h1>
+        <p>Explore our premium streetwear collection in immersive 360° detail. Select your size and place orders easily.
+        </p>
+        <div>
+            <button class="btn btn-primary" id="viewCollectionBtn">View Collection</button>
+            <button class="btn btn-outline" id="learnMoreBtn">Learn More</button>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>ABOUT GEMCLASCS</h2>
+        <p>GemClasscs is a premium streetwear-inspired fashion brand focused on delivering gender-neutral essentials
+            with a timeless, classy edge. Think roundnecks, cargos, and sweatsets; built for comfort and individuality.
+            <br> To cater to the youth and young professionals who crave minimalist, clean fashion that stands out with
+            intention , not noise. <br> Elevate self-expression, blend high-style and comfort, and position Nigerian
+            alternative fashion in global conversations. <br> For 18–45year olds: students, lecturers, creatives, and
+            brand conscious individuals who love bold elegance.
+        </p>
+    </section>
+
+    <section class="catalog-controls" id="collections">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search by item, series, or category...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="shorts">Shorts</button>
+            <button class="filter-btn" data-filter="pants">Pants</button>
+            <button class="filter-btn" data-filter="sweatpants">Sweatpants</button>
+            <button class="filter-btn" data-filter="sleeveless">Sleeveless</button>
+            <button class="filter-btn" data-filter="roundneck">Roundneck</button>
+            <button class="filter-btn" data-filter="caps">Caps</button>
+        </div>
+    </section>
+
+    <section class="catalog" id="productCatalog">
+        <!-- Products will be dynamically inserted here -->
+    </section>
+
+    <div class="modal" id="viewerModal">
+        <div class="modal-content">
+            <div class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </div>
+            <div id="panorama"></div>
+            <div class="product-details">
+                <div>
+                    <h3 id="viewerProductName">Product Name</h3>
+                    <p id="viewerProductCode">Product Code | Price</p>
+                </div>
+                <button class="btn btn-primary" id="orderNowBtn">Order Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="order-modal" id="orderModal">
+        <div class="order-modal-content">
+            <div class="close-modal" id="closeOrderModal">
+                <i class="fas fa-times"></i>
+            </div>
+            <h3>Complete Your Order</h3>
+            <div class="order-details">
+                <p><strong>Product:</strong> <span id="orderProductName"></span></p>
+                <p><strong>Price:</strong> <span id="orderProductPrice"></span></p>
+                <p><strong>Code:</strong> <span id="orderProductCode"></span></p>
+            </div>
+            <div class="order-size-selection">
+                <h4>Select Size:</h4>
+                <div class="order-size-options">
+                    <div class="size-option" data-size="S">S</div>
+                    <div class="size-option" data-size="M">M</div>
+                    <div class="size-option" data-size="L">L</div>
+                    <div class="size-option" data-size="XL">XL</div>
+                    <div class="size-option" data-size="XXL">XXL</div>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="confirmOrderBtn" style="width: 100%; margin-top: 20px;">Confirm
+                Order</button>
+        </div>
+    </div>
+
+    <section class="admin-panel" id="adminPanel">
+        <h2>ADMIN PRODUCT MANAGEMENT</h2>
+
+        <div class="product-list">
+            <h3>Existing Products</h3>
+            <div id="adminProductList">
+                <!-- Product list will be populated here -->
+            </div>
+        </div>
+
+        <h3>Add New Product</h3>
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <h3>Upload Product Images</h3>
+            <p>Drag & drop 360° product images or click to browse</p>
+            <p class="small">(6-12 images recommended for 360° viewing)</p>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="productName" placeholder="e.g., HUSH Shorts">
+            </div>
+            <div class="form-group">
+                <label>Product Code</label>
+                <input type="text" id="productCode" placeholder="e.g., GC-SHORTS-001">
+            </div>
+            <div class="form-group">
+                <label>Price (₦)</label>
+                <input type="number" id="productPrice" placeholder="e.g., 12000">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select id="productCategory">
+                    <option value="">Select Category</option>
+                    <option value="shorts">Shorts</option>
+                    <option value="pants">Pants</option>
+                    <option value="sweatpants">Sweatpants</option>
+                    <option value="sleeveless">Sleeveless</option>
+                    <option value="roundneck">Roundneck</option>
+                    <option value="caps">Caps</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Series</label>
+                <select id="productSeries">
+                    <option value="">Select Series</option>
+                    <option value="HUSH">HUSH (Shorts)</option>
+                    <option value="SERENITY">SERENITY (Pants)</option>
+                    <option value="PEACE">PEACE (Sweatpants)</option>
+                    <option value="STILLNESS">STILLNESS (Sleeveless)</option>
+                    <option value="RETINENCE">RETINENCE (Roundneck)</option>
+                    <option value="">None (Caps)</option>
+                </select>
+            </div>
+            <div class="form-group full-width">
+                <label>Description</label>
+                <textarea id="productDescription"
+                    placeholder="Describe the product features, materials, and design details..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Badge (Optional)</label>
+                <input type="text" id="productBadge" placeholder="New Arrival, Limited Edition, etc.">
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button class="btn btn-primary" id="publishProduct" style="padding: 15px 40px; font-size: 18px;">
+                Publish Product
+            </button>
+        </div>
+    </section>
+
+    <section class="retention">
+        <h2>JOIN THE GEMCLASCS INNER CIRCLE</h2>
+        <p>Get exclusive access to new drops, limited editions, and special promotions. Enter your email to stay
+            connected.</p>
+        <div class="retention-form">
+            <input type="email" id="customerEmail" placeholder="Your email address">
+            <button id="subscribeBtn">Subscribe</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>GEMCLASCS</h4>
+                <p>Premium streetwear for the urban explorer. Established 2020.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/gemclascsbrand"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/2348125809847"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.tiktok.com/@gemclascsbrand_"><i class="fab fa-tiktok"></i></a>
+
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="https://wa.me/2348125809847" data-filter="shorts">Shorts - HUSH Series</a></li>
+                    <li><a href="https://wa.me/2348125809847" data-filter="pants">Pants - SERENITY Series</a></li>
+                    <li><a href="https://wa.me/2348125809847" data-filter="sweatpants">Sweatpants - PEACE Series</a>
+                    </li>
+                    <li><a href="https://wa.me/2348125809847" data-filter="sleeveless">Sleeveless - STILLNESS Series</a>
+                    </li>
+                    <li><a href="https://wa.me/2348125809847" data-filter="roundneck">Roundneck - RETINENCE Series</a>
+                    </li>
+                    <li><a href="https://wa.me/2348125809847" data-filter="caps">Caps</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="https://wa.me/2348125809847">Order Tracking</a></li>
+                    <li><a href="https://wa.me/2348125809847">Size Guide</a></li>
+                    <li><a href="https://wa.me/2348125809847">Shipping Policy</a></li>
+                    <li><a href="https://wa.me/2348125809847">Returns & Exchanges</a></li>
+                    <li><a href="https://wa.me/2348125809847">Contact Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="https://wa.me/2348125809847">Our Story</i></a></li>
+                    <li><a href="https://wa.me/2348125809847">Sustainability</i></a></li>
+                    <li><a href="https://wa.me/2348125809847"></i>Store Locations</a></li>
+                    <li><a href="https://wa.me/2348125809847">Wholesale Inquiries</i></a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 GEMCLASCS. All rights reserved. Powered By BrandingWithMO.</p>
+        </div>
+    </footer>
+
+    <div class="loader" id="loader"></div>
+    <div class="error-message" id="errorMessage"></div>
+
+    <input type="file" id="imageUpload" multiple accept="image/*" style="display: none;">
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
