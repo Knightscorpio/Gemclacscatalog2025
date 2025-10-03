@@ -101,7 +101,11 @@ let products = [
         badge: "New Arrival",
         images: [
             "Caps/001.jpg",
-            "Caps/002.jpg"
+            "Caps/002.jpg",
+            "Caps/003.jpg",
+            "Caps/004.jpg",
+            "Caps/005.jpg",
+            "Caps/006.jpg"
         ]
     }
 ];
